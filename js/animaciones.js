@@ -162,6 +162,31 @@ function inicializarMenuMovil() {
 
 inicializarMenuMovil();
 
+/* ===== ACCESO DE EMPLEADOS (simulación sin servidor) =====
+   El "rol" vive en sessionStorage, legible y editable por cualquiera desde las
+   herramientas de desarrollador. En un sitio real esto se protegería en el servidor
+   (sesión PHP, cookie httpOnly, etc.), nunca con una comprobación en el JS del cliente. */
+const ROL_CLAVE = 'malcriado_rol';
+
+function protegerAccesoEmpleado() {
+  if (!document.body.hasAttribute('data-requiere-rol-empleado')) return;
+  if (sessionStorage.getItem(ROL_CLAVE) !== 'admin') {
+    window.location.href = 'acceso.html?rol=empleado';
+  }
+}
+
+function inicializarCerrarSesion() {
+  const boton = document.querySelector('[data-cerrar-sesion]');
+  if (!boton) return;
+  boton.addEventListener('click', () => {
+    sessionStorage.removeItem(ROL_CLAVE);
+    window.location.href = 'index.html';
+  });
+}
+
+protegerAccesoEmpleado();
+inicializarCerrarSesion();
+
 /* ===== ENLACE "MI PERFIL" ===== */
 // Si ya hay una cuenta creada (registro.js), el icono lleva al perfil en vez de a Acceso.
 if (leerStorage('malcriado_usuario', null)) {

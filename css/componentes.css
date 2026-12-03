@@ -255,6 +255,15 @@ body.menu-movil-abierto { overflow: hidden; }
   .pie__interior { flex-direction: column; height: auto; padding: 16px 0; text-align: center; }
 }
 
+.pie__acceso-empleados {
+  font-size: 12px;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+}
+
+.pie__acceso-empleados:hover { opacity: 1; }
+
 /* ===== BOTONES ===== */
 .boton {
   display: inline-flex;

@@ -6,11 +6,11 @@
 <title>Mal Criado — Gestión · Turnos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=6">
-<link rel="stylesheet" href="css/componentes.css?v=6">
-<link rel="stylesheet" href="css/gestion.css?v=6">
+<link rel="stylesheet" href="css/base.css?v=7">
+<link rel="stylesheet" href="css/componentes.css?v=7">
+<link rel="stylesheet" href="css/gestion.css?v=7">
 </head>
-<body class="zona-premium">
+<body class="zona-premium" data-requiere-rol-empleado>
 <script>
   (function () {
     try {
@@ -59,6 +59,10 @@
         <span data-contador-cesta>Cesta (0)</span>
         <span class="cabecera__burbuja" data-contador-burbuja>0</span>
       </a>
+      <button type="button" class="cabecera__icono" data-cerrar-sesion>
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span>Cerrar sesión</span>
+      </button>
       <button type="button" class="cabecera__hamburguesa" data-menu-abrir aria-expanded="false" aria-controls="cabecera-nav-movil" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
@@ -161,14 +165,15 @@
   <div class="contenedor pie__interior">
     <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
     <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+    <a href="acceso.html?rol=empleado" class="pie__acceso-empleados">Acceso empleados</a>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="js/datos.js?v=6"></script>
-<script src="js/animaciones.js?v=6"></script>
-<script src="js/gestion-turnos.js?v=6"></script>
+<script src="js/datos.js?v=7"></script>
+<script src="js/animaciones.js?v=7"></script>
+<script src="js/gestion-turnos.js?v=7"></script>
 </body>
 </html>

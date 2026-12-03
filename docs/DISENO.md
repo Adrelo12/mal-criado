@@ -169,6 +169,15 @@ Confirmado con captura nítida `10-gestion-articulos.png`:
 
 **Construido.** La tabla de inventario lee de `datos.js` los productos que tienen campo `ref` (son exactamente los 6 de la captura: se añadieron `ref`/`localización`/`stock` a Camisa Oxford Corona, Pantalón Sastre Bruma, Vestido Midi Noble y Blazer Mar Azul, y se crearon dos productos nuevos — Polo Piqué Corona y Vaquero Tinta — para los dos que faltaban). El resto del catálogo no lleva esos campos y no aparece en esta tabla.
 
+#### Acceso de empleados a Gestión (simulación, sin servidor)
+Para que 09 y 10 no queden abiertas a cualquiera, se añadió un acceso de empleados **puramente de demostración**:
+- Enlace pequeño "Acceso empleados" en el pie de las 14 páginas → `acceso.html?rol=empleado`.
+- En `acceso.html`, ese parámetro cambia el título de la tarjeta izquierda a "Acceso empleados", oculta la tarjeta de registro y muestra una nota con las credenciales de demo (`admin@malcriado.es` / `Demo2026`).
+- Si el correo y la contraseña introducidos coinciden con esas credenciales (en **cualquier** variante de la página, con o sin `?rol=empleado`), se guarda `sessionStorage.malcriado_rol = 'admin'` y se redirige a `gestion-turnos.html` en vez de a la portada.
+- `gestion-turnos.html` y `gestion-articulos.html` comprueban ese rol al cargar (vía `data-requiere-rol-empleado` en el `<body>`); si no está, redirigen de vuelta a `acceso.html?rol=empleado`. Un botón "Cerrar sesión" en su cabecera borra el rol y vuelve a Inicio.
+
+**Importante — esto NO es seguridad real.** La contraseña `Demo2026` está escrita tal cual en `js/acceso.js`, visible para cualquiera que abra el código fuente o las herramientas de desarrollador, y el "rol" vive en `sessionStorage`, que el usuario puede editar a mano. En un sitio real esta comprobación iría siempre en el servidor: por ejemplo PHP guardando solo el hash de la contraseña (`password_hash()`/`password_verify()`) y gestionando la sesión con `session_start()` y una cookie de sesión (`httpOnly`), nunca comparando contraseñas en el JavaScript del navegador.
+
 ### 11 — Acceso
 Confirmado con captura nítida `11-acceso.png` (ya no hay dudas en esta pantalla):
 - Título "Accede a tu cuenta" (Playfair grande) + subtítulo: "Entra para ver tus pedidos, tu armario digital y tus outfits guardados, o crea una cuenta en un minuto." (DM Sans, gris).

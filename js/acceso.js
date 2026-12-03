@@ -45,7 +45,7 @@ function inicializarFormularios() {
     formLogin.addEventListener('submit', (e) => {
       e.preventDefault();
       const correo = document.querySelector('#login-correo').value.trim().toLowerCase();
-      const contrasena = document.querySelector('#login-contrasena').value;
+      const contrasena = document.querySelector('#login-contrasena').value.trim();
 
       if (correo === CREDENCIALES_DEMO_EMPLEADO.correo && contrasena === CREDENCIALES_DEMO_EMPLEADO.contrasena) {
         // Simulación: en un sitio real esta comprobación y la sesión vivirían en el servidor.

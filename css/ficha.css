@@ -54,6 +54,14 @@
   object-fit: contain;
 }
 
+@media (max-width: 600px) {
+  .ficha__cuerpo { grid-template-columns: 1fr; }
+  .ficha__galeria { position: static; order: 1; aspect-ratio: 4 / 3; }
+  .ficha__miniaturas { position: static; order: 2; flex-direction: row; overflow-x: auto; }
+  .ficha__miniatura { flex-shrink: 0; }
+  .ficha__info { grid-column: 1; order: 3; }
+}
+
 .ficha__info { padding-top: 4px; }
 
 .ficha__antetitulo {

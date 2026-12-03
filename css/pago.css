@@ -49,6 +49,11 @@
 
 .pasos__linea { width: 40px; height: 1px; background: var(--color-tarjeta-borde); margin: 0 10px; }
 
+@media (max-width: 600px) {
+  .pasos__texto { display: none; }
+  .pasos__linea { width: 16px; margin: 0 6px; }
+}
+
 .pago__cuerpo {
   display: grid;
   grid-template-columns: 1fr 360px;
@@ -105,6 +110,10 @@
 
 /* ===== RESUMEN DEL PEDIDO ===== */
 .pago__resumen { position: sticky; top: 24px; }
+
+@media (max-width: 900px) {
+  .pago__resumen { position: static; top: auto; }
+}
 
 .pago__articulo {
   display: flex;

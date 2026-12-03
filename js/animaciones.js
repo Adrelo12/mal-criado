@@ -29,6 +29,9 @@ function escaparHTML(texto) {
 /* ===== MOVIMIENTO REDUCIDO ===== */
 const MOTION_REDUCIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ===== MÓVIL: animaciones más cortas y suaves ===== */
+const ES_MOVIL = window.matchMedia('(max-width: 600px)').matches;
+
 /* ===== LENIS (SCROLL SUAVE), salvo movimiento reducido ===== */
 let lenis = null;
 if (!MOTION_REDUCIDO && window.Lenis && window.gsap) {
@@ -102,6 +105,7 @@ function actualizarContadorCesta(animar) {
       el.classList.add('cabecera__icono--pulso');
     }
   });
+  document.querySelectorAll('[data-contador-burbuja]').forEach((el) => { el.textContent = total; });
 }
 
 function anadirACesta(producto, opciones) {
@@ -126,6 +130,37 @@ function anadirACesta(producto, opciones) {
 }
 
 actualizarContadorCesta();
+
+/* ===== MENÚ MÓVIL (hamburguesa a pantalla completa) ===== */
+function inicializarMenuMovil() {
+  const boton = document.querySelector('[data-menu-abrir]');
+  const nav = document.querySelector('.cabecera__nav');
+  const cerrar = document.querySelector('[data-menu-cerrar]');
+  if (!boton || !nav) return;
+
+  function abrirMenu() {
+    nav.classList.add('menu-abierto');
+    boton.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-movil-abierto');
+    cerrar?.focus();
+  }
+
+  function cerrarMenu() {
+    nav.classList.remove('menu-abierto');
+    boton.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-movil-abierto');
+    boton.focus();
+  }
+
+  boton.addEventListener('click', abrirMenu);
+  cerrar?.addEventListener('click', cerrarMenu);
+  nav.querySelectorAll('a').forEach((enlace) => enlace.addEventListener('click', cerrarMenu));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('menu-abierto')) cerrarMenu();
+  });
+}
+
+inicializarMenuMovil();
 
 /* ===== ENLACE "MI PERFIL" ===== */
 // Si ya hay una cuenta creada (registro.js), el icono lleva al perfil en vez de a Acceso.

@@ -38,7 +38,7 @@ document.addEventListener('zonacambio', renderDestacados);
 if (window.gsap && window.ScrollTrigger && !MOTION_REDUCIDO) {
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.timeline({ defaults: { ease: 'power3.out', duration: .8 } })
+  gsap.timeline({ defaults: { ease: 'power3.out', duration: ES_MOVIL ? .5 : .8 } })
     .from('.hero__ante', { opacity: 0, y: 20 })
     .from('.hero__titulo', { opacity: 0, y: 30 }, '-=0.5')
     .from('.hero__texto', { opacity: 0, y: 20 }, '-=0.5')
@@ -47,18 +47,18 @@ if (window.gsap && window.ScrollTrigger && !MOTION_REDUCIDO) {
 
   gsap.from('.categoria-tarjeta', {
     opacity: 0,
-    y: 30,
-    duration: .6,
-    stagger: .12,
+    y: ES_MOVIL ? 16 : 30,
+    duration: ES_MOVIL ? .4 : .6,
+    stagger: ES_MOVIL ? .06 : .12,
     ease: 'power2.out',
     scrollTrigger: { trigger: '.categorias__rejilla', start: 'top 80%' },
   });
 
   gsap.from('.producto-tarjeta', {
     opacity: 0,
-    y: 30,
-    duration: .6,
-    stagger: .12,
+    y: ES_MOVIL ? 16 : 30,
+    duration: ES_MOVIL ? .4 : .6,
+    stagger: ES_MOVIL ? .06 : .12,
     ease: 'power2.out',
     scrollTrigger: { trigger: '.mas-vendido__rejilla', start: 'top 80%' },
   });

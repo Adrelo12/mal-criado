@@ -209,8 +209,8 @@ function renderSimilares() {
 function inicializarScrollReveal() {
   if (!window.gsap || !window.ScrollTrigger || MOTION_REDUCIDO) return;
   gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.resena', { opacity: 0, y: 24, duration: .5, stagger: .12, ease: 'power2.out', scrollTrigger: { trigger: '.opiniones__lista', start: 'top 85%' } });
-  gsap.from('.similares__rejilla .producto-tarjeta', { opacity: 0, y: 24, duration: .5, stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: '.similares__rejilla', start: 'top 85%' } });
+  gsap.from('.resena', { opacity: 0, y: ES_MOVIL ? 14 : 24, duration: ES_MOVIL ? .35 : .5, stagger: ES_MOVIL ? .06 : .12, ease: 'power2.out', scrollTrigger: { trigger: '.opiniones__lista', start: 'top 85%' } });
+  gsap.from('.similares__rejilla .producto-tarjeta', { opacity: 0, y: ES_MOVIL ? 14 : 24, duration: ES_MOVIL ? .35 : .5, stagger: ES_MOVIL ? .05 : .1, ease: 'power2.out', scrollTrigger: { trigger: '.similares__rejilla', start: 'top 85%' } });
 }
 
 renderMigas();

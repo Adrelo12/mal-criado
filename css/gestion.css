@@ -49,6 +49,11 @@
   font-size: 16px;
 }
 
+@media (max-width: 700px) {
+  .tabla-turnos { min-width: 640px; }
+  .tabla-empleados, .tabla-articulos { min-width: 560px; }
+}
+
 /* ===== TABLA DE TURNOS ===== */
 .tabla-turnos {
   width: 100%;

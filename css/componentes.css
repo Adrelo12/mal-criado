@@ -89,6 +89,54 @@ body.zona-urban .cabecera__logo-urban { opacity: 1; }
 
 .cabecera__icono:hover { opacity: 1; }
 
+.cabecera__icono--cesta { position: relative; }
+
+.cabecera__burbuja {
+  display: none;
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-acento);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.cabecera__nav-cerrar {
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 32px;
+  line-height: 1;
+  color: currentColor;
+}
+
+.cabecera__hamburguesa {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.cabecera__hamburguesa span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
 .cabecera__icono--pulso { animation: pulso-cesta .4s ease; }
 
 @keyframes pulso-cesta {
@@ -120,8 +168,70 @@ body.zona-urban .cabecera__logo-urban { opacity: 1; }
   font-weight: 800;
 }
 
-@media (max-width: 1100px) {
-  .cabecera__nav { display: none; }
+@media (max-width: 900px) {
+  .cabecera__interior { flex-wrap: wrap; row-gap: 12px; }
+
+  /* La cesta de acciones se "disuelve": sus hijos (selector de zona + iconos)
+     pasan a ser hijos directos del flex de la cabecera, para poder reordenarlos. */
+  .cabecera__acciones { display: contents; }
+
+  .cabecera__acciones > .cabecera__icono:first-of-type { margin-left: auto; }
+
+  .cabecera__icono { gap: 0; order: 1; }
+  .cabecera__icono span:not(.cabecera__burbuja) { display: none; }
+  .cabecera__icono svg { width: 22px; height: 22px; }
+  .cabecera__burbuja { display: none; }
+  .cabecera__icono--cesta .cabecera__burbuja { display: inline-block; }
+
+  .cabecera__hamburguesa { display: flex; order: 2; margin-left: 14px; }
+
+  .selector-zona {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    border-color: rgba(255, 255, 255, .25);
+  }
+
+  /* Menú a pantalla completa: siempre en el DOM, se desliza y funde al abrir/cerrar. */
+  .cabecera__nav {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--color-cabecera-fondo);
+    color: var(--color-cabecera-texto);
+    padding: 88px 32px 40px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .35s ease, opacity .3s ease, visibility 0s linear .35s;
+  }
+
+  .cabecera__nav.menu-abierto {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transition: transform .35s ease, opacity .3s ease;
+  }
+
+  .cabecera__nav a {
+    font-size: 22px;
+    font-weight: 600;
+    padding: 16px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+    white-space: normal;
+  }
+
+  .cabecera__nav-cerrar { display: block; }
+}
+
+body.menu-movil-abierto { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera__nav { transition: none; }
 }
 
 /* ===== PIE ===== */
@@ -139,6 +249,10 @@ body.zona-urban .cabecera__logo-urban { opacity: 1; }
   color: #6B6354;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .pie__interior { flex-direction: column; height: auto; padding: 16px 0; text-align: center; }
 }
 
 /* ===== BOTONES ===== */
@@ -179,6 +293,14 @@ body.zona-urban .cabecera__logo-urban { opacity: 1; }
   background: var(--color-tarjeta-fondo);
   border: 1px solid var(--color-tarjeta-borde);
   border-radius: var(--radio-tarjeta);
+  min-width: 0; /* evita que una tarjeta como item de grid fuerce el ancho de su columna (ej. un <select> con opción larga) */
+}
+
+/* ===== SCROLL HORIZONTAL DE TABLAS (confinado a su tarjeta, no a la página) ===== */
+.tabla-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 700px) {
+  .tabla-historial { min-width: 480px; }
 }
 
 .tarjeta--padding {
@@ -232,6 +354,7 @@ body.zona-urban .cabecera__logo-urban { opacity: 1; }
 .campo input,
 .campo select,
 .campo textarea {
+  min-width: 0; /* un <select> con una opción muy larga puede forzar el ancho de su grid/flex si no se pone a 0 */
   height: 54px;
   padding: 0 16px;
   border: 1px solid var(--color-tarjeta-borde);

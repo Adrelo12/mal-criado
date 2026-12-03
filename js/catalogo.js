@@ -279,6 +279,18 @@ function inicializarOrden() {
   });
 }
 
+/* ===== PANEL DE FILTROS DESPLEGABLE (móvil) ===== */
+function inicializarFiltroMovil() {
+  const boton = document.querySelector('[data-abrir-filtros]');
+  const cuerpo = document.querySelector('.catalogo__cuerpo');
+  if (!boton || !cuerpo) return;
+  boton.addEventListener('click', () => {
+    const abierto = cuerpo.classList.toggle('filtros-abiertos');
+    boton.setAttribute('aria-expanded', String(abierto));
+    boton.textContent = abierto ? 'Cerrar filtros' : 'Filtrar';
+  });
+}
+
 /* ===== ANIMACIÓN DE ENTRADA EN SCROLL (primera carga) ===== */
 function inicializarScrollReveal() {
   if (!window.gsap || !window.ScrollTrigger || MOTION_REDUCIDO) return;
@@ -292,5 +304,6 @@ renderColores();
 inicializarSliderPrecio();
 inicializarBuscador();
 inicializarOrden();
+inicializarFiltroMovil();
 render();
 inicializarScrollReveal();

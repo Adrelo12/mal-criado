@@ -67,6 +67,12 @@
   white-space: nowrap;
 }
 
+@media (max-width: 600px) {
+  .cesta__item { flex-wrap: wrap; gap: 12px; padding: 16px; }
+  .cesta__item__imagen { width: 90px; height: 90px; }
+  .cesta__item__info { flex: 1 1 140px; }
+}
+
 .cesta__item__papelera {
   width: 20px;
   height: 20px;
@@ -87,6 +93,10 @@
 
 /* ===== RESUMEN DEL PEDIDO (cesta) ===== */
 .resumen-pedido { position: sticky; top: 24px; padding: 28px; }
+
+@media (max-width: 900px) {
+  .resumen-pedido { position: static; top: auto; }
+}
 
 .resumen-pedido__codigo {
   display: flex;

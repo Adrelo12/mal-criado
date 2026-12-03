@@ -52,6 +52,26 @@
   .catalogo__cuerpo { grid-template-columns: 1fr; }
 }
 
+.catalogo__boton-filtrar { display: none; }
+
+@media (max-width: 600px) {
+  .catalogo__boton-filtrar {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-tarjeta-borde);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: left;
+    background: #fff;
+  }
+
+  .catalogo__cuerpo > aside { display: none; }
+  .catalogo__cuerpo.filtros-abiertos > aside { display: block; margin-bottom: 8px; }
+}
+
 .filtro-categorias { list-style: none; margin: 0; padding: 0; }
 
 .filtro-categorias__boton {
@@ -195,8 +215,8 @@
   .catalogo__rejilla { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 500px) {
-  .catalogo__rejilla { grid-template-columns: 1fr; }
+@media (max-width: 420px) {
+  .catalogo__rejilla { gap: 12px; }
 }
 
 .catalogo .producto-tarjeta__imagen { height: 280px; }

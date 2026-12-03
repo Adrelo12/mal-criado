@@ -43,6 +43,7 @@ body.zona-urban {
 /* ===== BASE ===== */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html, body { overflow-x: hidden; } /* red de seguridad: la causa real de cada desbordamiento se corrige en su sitio */
 
 body {
   background: var(--color-fondo);

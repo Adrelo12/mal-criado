@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Criado — Accede a tu cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/componentes.css?v=2">
+<link rel="stylesheet" href="css/acceso.css?v=2">
+</head>
+<body class="zona-premium">
+<script>
+  // Aplica la zona guardada lo antes posible para evitar parpadeo de color al cargar.
+  (function () {
+    try {
+      var zonaGuardada = JSON.parse(localStorage.getItem('malcriado_zona'));
+      if (zonaGuardada) document.body.className = 'zona-' + zonaGuardada;
+    } catch (error) { /* localStorage no disponible: se mantiene premium por defecto */ }
+  })();
+</script>
+
+<!-- ===== CABECERA ===== -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="index.html" class="cabecera__logo">
+      <span class="cabecera__logo-img">
+        <img src="assets/logo-premium.png" alt="Mal Criado" class="cabecera__logo-premium">
+        <img src="assets/logo-urban.png" alt="Mal Criado" class="cabecera__logo-urban">
+      </span>
+    </a>
+
+    <nav class="cabecera__nav">
+      <a href="catalogo.html">Novedades</a>
+      <a href="catalogo.html?categoria=vestidos">Mujer</a>
+      <a href="catalogo.html?categoria=camisetas">Hombre</a>
+      <a href="catalogo.html?categoria=accesorios">Accesorios</a>
+      <a href="outfit.html">Diseña tu outfit</a>
+      <a href="ayuda.html">Ayuda</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="selector-zona" role="group" aria-label="Selector de zona">
+        <button type="button" class="selector-zona__boton" data-zona="urban">URBAN</button>
+        <button type="button" class="selector-zona__boton" data-zona="premium">PREMIUM</button>
+      </div>
+
+      <a href="catalogo.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Buscar</span>
+      </a>
+      <a href="acceso.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a href="cesta.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-contador-cesta>Cesta (0)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="acceso contenedor">
+    <h1 class="acceso__titulo">Accede a tu cuenta</h1>
+    <p class="acceso__intro">Entra para ver tus pedidos, tu armario digital y tus outfits guardados, o crea una cuenta en un minuto.</p>
+
+    <div class="acceso__rejilla">
+      <!-- ===== YA TENGO CUENTA ===== -->
+      <div class="tarjeta tarjeta--padding">
+        <h2 class="tarjeta__titulo">Ya tengo cuenta</h2>
+
+        <form data-form-login novalidate>
+          <div class="campo">
+            <label for="login-correo">Correo electrónico</label>
+            <input type="email" id="login-correo" placeholder="tucorreo@ejemplo.com" required>
+          </div>
+
+          <div class="campo">
+            <label for="login-contrasena">Contraseña</label>
+            <input type="password" id="login-contrasena" placeholder="Tu contraseña" required>
+          </div>
+
+          <div class="fila-recordar">
+            <label class="check">
+              <input type="checkbox" checked>
+              Recordarme
+            </label>
+            <a href="#" class="enlace-verde">¿Has olvidado la contraseña?</a>
+          </div>
+
+          <button type="submit" class="boton boton--principal boton--ancho">Iniciar sesión</button>
+          <p class="aviso-confirmacion" data-aviso-login>Sesión iniciada. Te llevamos a la portada…</p>
+
+          <div class="separador-o">o</div>
+
+          <button type="button" class="boton boton--borde boton--ancho" data-boton-google>Continuar con Google</button>
+          <p class="aviso-confirmacion" data-aviso-google>Esto es solo una demostración visual: no hay login real ni claves de API.</p>
+        </form>
+      </div>
+
+      <!-- ===== SOY NUEVO ===== -->
+      <div class="tarjeta tarjeta--padding">
+        <h2 class="tarjeta__titulo">Soy nuevo en MAL CRIADO</h2>
+
+        <form data-form-registro novalidate>
+          <div class="campo">
+            <label for="registro-nombre">Nombre y apellidos</label>
+            <input type="text" id="registro-nombre" placeholder="Tu nombre completo" required>
+          </div>
+
+          <div class="campo">
+            <label for="registro-correo">Correo electrónico</label>
+            <input type="email" id="registro-correo" placeholder="tucorreo@ejemplo.com" required>
+          </div>
+
+          <div class="campo">
+            <label for="registro-contrasena">Contraseña</label>
+            <input type="password" id="registro-contrasena" placeholder="Mínimo 8 caracteres" minlength="8" required>
+          </div>
+
+          <div class="campo">
+            <label>¿Qué zona te interesa más?</label>
+            <div class="pestanas">
+              <button type="button" class="pestanas__boton" data-zona-registro="urban">URBAN</button>
+              <button type="button" class="pestanas__boton activa" data-zona-registro="premium">PREMIUM</button>
+            </div>
+          </div>
+          <p class="acceso__zona-nota">Podrás cambiarla en cualquier momento desde la cabecera.</p>
+
+          <label class="check">
+            <input type="checkbox" required>
+            Acepto las condiciones y la política de privacidad
+          </label>
+
+          <button type="submit" class="boton boton--principal boton--ancho">Crear cuenta</button>
+          <p class="aviso-confirmacion" data-aviso-registro>¡Cuenta creada! Te llevamos a la portada…</p>
+          <p class="registro__enlace" style="margin-top:16px;">¿Prefieres el formulario completo? <a href="registro.html">Ir al registro</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
+    <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/animaciones.js?v=2"></script>
+<script src="js/acceso.js?v=2"></script>
+</body>
+</html>

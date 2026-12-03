@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Criado — Finalizar compra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/componentes.css?v=2">
+<link rel="stylesheet" href="css/pago.css?v=2">
+</head>
+<body class="zona-premium">
+<script>
+  (function () {
+    try {
+      var zonaGuardada = JSON.parse(localStorage.getItem('malcriado_zona'));
+      if (zonaGuardada) document.body.className = 'zona-' + zonaGuardada;
+    } catch (error) { /* localStorage no disponible: se mantiene premium por defecto */ }
+  })();
+</script>
+
+<!-- ===== CABECERA ===== -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="index.html" class="cabecera__logo">
+      <span class="cabecera__logo-img">
+        <img src="assets/logo-premium.png" alt="Mal Criado" class="cabecera__logo-premium">
+        <img src="assets/logo-urban.png" alt="Mal Criado" class="cabecera__logo-urban">
+      </span>
+    </a>
+
+    <nav class="cabecera__nav">
+      <a href="catalogo.html">Novedades</a>
+      <a href="catalogo.html?categoria=vestidos">Mujer</a>
+      <a href="catalogo.html?categoria=camisetas">Hombre</a>
+      <a href="catalogo.html?categoria=accesorios">Accesorios</a>
+      <a href="outfit.html">Diseña tu outfit</a>
+      <a href="ayuda.html">Ayuda</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="selector-zona" role="group" aria-label="Selector de zona">
+        <button type="button" class="selector-zona__boton" data-zona="urban">URBAN</button>
+        <button type="button" class="selector-zona__boton" data-zona="premium">PREMIUM</button>
+      </div>
+
+      <a href="catalogo.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Buscar</span>
+      </a>
+      <a href="acceso.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a href="cesta.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-contador-cesta>Cesta (0)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="pago contenedor">
+    <nav class="migas" aria-label="migas de pan"><a href="index.html">Inicio</a> / <a href="cesta.html">Cesta</a> / Finalizar compra</nav>
+
+    <div class="pago__cabecera">
+      <h1 class="pago__titulo">Finalizar compra</h1>
+      <div class="pasos">
+        <div class="pasos__paso">
+          <span class="pasos__circulo">1</span>
+          <span class="pasos__texto">Envío</span>
+        </div>
+        <span class="pasos__linea"></span>
+        <div class="pasos__paso">
+          <span class="pasos__circulo">2</span>
+          <span class="pasos__texto">Pago</span>
+        </div>
+        <span class="pasos__linea"></span>
+        <div class="pasos__paso pasos__paso--pendiente">
+          <span class="pasos__circulo">3</span>
+          <span class="pasos__texto pasos__texto">Confirmación</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-pago-vacio hidden style="padding:48px 0;text-align:center;color:var(--color-texto-suave);">
+      <p>Tu cesta está vacía — no hay nada que pagar todavía.</p>
+      <a href="catalogo.html" class="boton boton--principal">Ir al catálogo</a>
+    </div>
+
+    <form id="pago-form" data-pago-form>
+      <div class="pago__cuerpo" data-pago-cuerpo>
+        <div class="pago__tarjetas">
+          <!-- ===== 1. DATOS DE ENVÍO ===== -->
+          <div class="tarjeta tarjeta--padding" data-envio-form>
+            <h2 class="tarjeta__titulo">1 · Datos de envío</h2>
+            <div class="campo-fila">
+              <div class="campo"><label for="envio-nombre">Nombre y apellidos</label><input type="text" id="envio-nombre" placeholder="Tu nombre" required></div>
+              <div class="campo"><label for="envio-telefono">Teléfono</label><input type="tel" id="envio-telefono" placeholder="600 000 000" required></div>
+            </div>
+            <div class="campo"><label for="envio-direccion">Dirección</label><input type="text" id="envio-direccion" placeholder="Calle, número, piso" required></div>
+            <div class="campo-fila" style="grid-template-columns:1fr 1fr 1fr;">
+              <div class="campo"><label for="envio-cp">Código postal</label><input type="text" id="envio-cp" placeholder="41000" inputmode="numeric" maxlength="5" required data-envio-cp></div>
+              <div class="campo"><label for="envio-ciudad">Ciudad</label><input type="text" id="envio-ciudad" placeholder="Sevilla" required></div>
+              <div class="campo">
+                <label for="envio-provincia">Provincia</label>
+                <select id="envio-provincia" required>
+                  <option value="Sevilla" selected>Sevilla</option>
+                  <option value="Madrid">Madrid</option>
+                  <option value="Valencia">Valencia</option>
+                  <option value="Barcelona">Barcelona</option>
+                </select>
+              </div>
+            </div>
+            <p class="zona-subida__error" data-error-envio></p>
+          </div>
+
+          <!-- ===== 2. MÉTODO DE ENVÍO ===== -->
+          <div class="tarjeta tarjeta--padding">
+            <h2 class="tarjeta__titulo">2 · Método de envío</h2>
+
+            <label class="opcion-envio activa" data-opcion-envio="estandar">
+              <div class="opcion-envio__info">
+                <input type="radio" name="envio" checked>
+                <div class="opcion-envio__texto">
+                  <p class="opcion-envio__titulo">Envío estándar</p>
+                  <p class="opcion-envio__subtitulo">Entrega en 3-5 días laborables</p>
+                </div>
+              </div>
+              <span class="opcion-envio__precio">3,90 €</span>
+            </label>
+
+            <label class="opcion-envio" data-opcion-envio="expres">
+              <div class="opcion-envio__info">
+                <input type="radio" name="envio">
+                <div class="opcion-envio__texto">
+                  <p class="opcion-envio__titulo">Envío exprés</p>
+                  <p class="opcion-envio__subtitulo">Entrega en 24 horas</p>
+                </div>
+              </div>
+              <span class="opcion-envio__precio">6,90 €</span>
+            </label>
+
+            <label class="opcion-envio" data-opcion-envio="tienda" style="margin-bottom:0;">
+              <div class="opcion-envio__info">
+                <input type="radio" name="envio">
+                <div class="opcion-envio__texto">
+                  <p class="opcion-envio__titulo">Recogida en tienda</p>
+                  <p class="opcion-envio__subtitulo">Tienda MAL CRIADO · Sevilla centro</p>
+                </div>
+              </div>
+              <span class="opcion-envio__precio">Gratis</span>
+            </label>
+          </div>
+
+          <!-- ===== 3. MÉTODO DE PAGO ===== -->
+          <div class="tarjeta tarjeta--padding">
+            <h2 class="tarjeta__titulo">3 · Método de pago</h2>
+            <div class="pestanas">
+              <button type="button" class="pestanas__boton activa" data-metodo-pago="tarjeta">Tarjeta</button>
+              <button type="button" class="pestanas__boton" data-metodo-pago="bizum">Bizum</button>
+              <button type="button" class="pestanas__boton" data-metodo-pago="paypal">PayPal</button>
+            </div>
+
+            <div class="campos-tarjeta" data-campos-tarjeta>
+              <div class="campo">
+                <label for="tarjeta-numero">Número de tarjeta</label>
+                <input type="text" id="tarjeta-numero" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number" data-tarjeta-numero>
+              </div>
+              <div class="campo-fila" style="grid-template-columns:1.4fr 1fr 1fr;">
+                <div class="campo"><label for="tarjeta-titular">Titular</label><input type="text" id="tarjeta-titular" placeholder="Nombre como aparece en la tarjeta" autocomplete="cc-name" data-tarjeta-titular></div>
+                <div class="campo"><label for="tarjeta-caducidad">Caducidad</label><input type="text" id="tarjeta-caducidad" placeholder="MM / AA" autocomplete="cc-exp" data-tarjeta-caducidad></div>
+                <div class="campo"><label for="tarjeta-cvv">CVV</label><input type="text" id="tarjeta-cvv" placeholder="123" inputmode="numeric" autocomplete="cc-csc" data-tarjeta-cvv></div>
+              </div>
+            </div>
+
+            <p class="nota-seguridad">
+              <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              Pago seguro. No guardamos los datos de tu tarjeta.
+            </p>
+            <p class="zona-subida__error" data-error-pago></p>
+          </div>
+        </div>
+
+        <!-- ===== TU PEDIDO ===== -->
+        <aside class="tarjeta tarjeta--padding pago__resumen">
+          <h2 class="tarjeta__titulo">Tu pedido</h2>
+          <div data-pago-articulos></div>
+
+          <div class="resumen-pedido__linea"><span>Subtotal</span><span data-pago-subtotal>0,00 €</span></div>
+          <div class="resumen-pedido__linea"><span data-pago-envio-nombre>Envío estándar</span><span data-pago-envio>0,00 €</span></div>
+          <div class="resumen-pedido__linea resumen-pedido__linea--descuento" data-pago-donacion-fila hidden>
+            <span>Descuento por donación</span><span data-pago-donacion></span>
+          </div>
+          <hr class="resumen-pedido__separador">
+          <div class="resumen-pedido__total"><span>Total</span><span data-pago-total>0,00 €</span></div>
+
+          <label class="check">
+            <input type="checkbox" required data-aceptar-condiciones>
+            Acepto las condiciones de compra
+          </label>
+
+          <button type="submit" class="boton boton--principal boton--ancho boton--pagar">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Pagar <span data-pago-boton-importe>0,00 €</span>
+          </button>
+          <p class="pago__nota">Al pagar recibirás un correo con tu código de pedido (MC-…).</p>
+        </aside>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
+    <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/animaciones.js?v=2"></script>
+<script src="js/pedidos.js?v=2"></script>
+<script src="js/pago.js?v=2"></script>
+</body>
+</html>

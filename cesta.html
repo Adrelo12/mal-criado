@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Criado — Tu cesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/componentes.css?v=2">
+<link rel="stylesheet" href="css/cesta.css?v=2">
+</head>
+<body class="zona-premium">
+<script>
+  (function () {
+    try {
+      var zonaGuardada = JSON.parse(localStorage.getItem('malcriado_zona'));
+      if (zonaGuardada) document.body.className = 'zona-' + zonaGuardada;
+    } catch (error) { /* localStorage no disponible: se mantiene premium por defecto */ }
+  })();
+</script>
+
+<!-- ===== CABECERA ===== -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="index.html" class="cabecera__logo">
+      <span class="cabecera__logo-img">
+        <img src="assets/logo-premium.png" alt="Mal Criado" class="cabecera__logo-premium">
+        <img src="assets/logo-urban.png" alt="Mal Criado" class="cabecera__logo-urban">
+      </span>
+    </a>
+
+    <nav class="cabecera__nav">
+      <a href="catalogo.html">Novedades</a>
+      <a href="catalogo.html?categoria=vestidos">Mujer</a>
+      <a href="catalogo.html?categoria=camisetas">Hombre</a>
+      <a href="catalogo.html?categoria=accesorios">Accesorios</a>
+      <a href="outfit.html">Diseña tu outfit</a>
+      <a href="ayuda.html">Ayuda</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="selector-zona" role="group" aria-label="Selector de zona">
+        <button type="button" class="selector-zona__boton" data-zona="urban">URBAN</button>
+        <button type="button" class="selector-zona__boton" data-zona="premium">PREMIUM</button>
+      </div>
+
+      <a href="catalogo.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Buscar</span>
+      </a>
+      <a href="acceso.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a href="cesta.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-contador-cesta>Cesta (0)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="cesta contenedor">
+    <nav class="migas" aria-label="migas de pan"><a href="index.html">Inicio</a> / Mi cesta</nav>
+
+    <h1 class="cesta__titulo">Tu cesta</h1>
+    <p class="cesta__conteo" data-cesta-conteo>0 artículos</p>
+
+    <div class="cesta__cuerpo">
+      <div>
+        <div class="cesta__lista" data-cesta-lista></div>
+        <div class="cesta__vacia" data-cesta-vacia hidden>
+          <p>Tu cesta está vacía.</p>
+          <a href="catalogo.html" class="boton boton--principal">Ir al catálogo</a>
+        </div>
+      </div>
+
+      <aside class="tarjeta resumen-pedido" data-cesta-resumen hidden>
+        <h2 class="tarjeta__titulo">Resumen del pedido</h2>
+        <div class="resumen-pedido__linea">
+          <span>Subtotal</span>
+          <span data-resumen-subtotal>0,00 €</span>
+        </div>
+        <div class="resumen-pedido__linea">
+          <span>Envío</span>
+          <span data-resumen-envio>0,00 €</span>
+        </div>
+        <div class="resumen-pedido__linea resumen-pedido__linea--descuento" data-resumen-donacion-fila hidden>
+          <span>Descuento por donación</span>
+          <span data-resumen-donacion></span>
+        </div>
+        <div class="resumen-pedido__linea resumen-pedido__linea--descuento" data-resumen-codigo-fila hidden>
+          <span>Código de descuento</span>
+          <span data-resumen-codigo-importe></span>
+        </div>
+        <hr class="resumen-pedido__separador">
+        <div class="resumen-pedido__total">
+          <span>Total</span>
+          <span data-resumen-total>0,00 €</span>
+        </div>
+
+        <label for="cesta-codigo" style="font-weight:600;font-size:13px;display:block;margin-bottom:8px;">Código de descuento</label>
+        <div class="resumen-pedido__codigo">
+          <input type="text" id="cesta-codigo" placeholder="Introduce tu código" data-codigo-input>
+          <button type="button" class="boton boton--borde" data-codigo-aplicar>Aplicar</button>
+        </div>
+        <p class="resumen-pedido__codigo-mensaje" data-codigo-mensaje></p>
+
+        <a href="pago.html" class="boton boton--principal boton--ancho">Finalizar compra</a>
+        <a href="catalogo.html" class="resumen-pedido__seguir">Seguir comprando</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
+    <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/animaciones.js?v=2"></script>
+<script src="js/cesta.js?v=2"></script>
+</body>
+</html>

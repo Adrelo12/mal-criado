@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Criado — Centro de ayuda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/componentes.css?v=2">
+<link rel="stylesheet" href="css/ayuda.css?v=2">
+</head>
+<body class="zona-premium">
+<script>
+  // Aplica la zona guardada lo antes posible para evitar parpadeo de color al cargar.
+  (function () {
+    try {
+      var zonaGuardada = JSON.parse(localStorage.getItem('malcriado_zona'));
+      if (zonaGuardada) document.body.className = 'zona-' + zonaGuardada;
+    } catch (error) { /* localStorage no disponible: se mantiene premium por defecto */ }
+  })();
+</script>
+
+<!-- ===== CABECERA ===== -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="index.html" class="cabecera__logo">
+      <span class="cabecera__logo-img">
+        <img src="assets/logo-premium.png" alt="Mal Criado" class="cabecera__logo-premium">
+        <img src="assets/logo-urban.png" alt="Mal Criado" class="cabecera__logo-urban">
+      </span>
+    </a>
+
+    <nav class="cabecera__nav">
+      <a href="catalogo.html">Novedades</a>
+      <a href="catalogo.html?categoria=vestidos">Mujer</a>
+      <a href="catalogo.html?categoria=camisetas">Hombre</a>
+      <a href="catalogo.html?categoria=accesorios">Accesorios</a>
+      <a href="outfit.html">Diseña tu outfit</a>
+      <a href="ayuda.html" class="activo">Ayuda</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="selector-zona" role="group" aria-label="Selector de zona">
+        <button type="button" class="selector-zona__boton" data-zona="urban">URBAN</button>
+        <button type="button" class="selector-zona__boton" data-zona="premium">PREMIUM</button>
+      </div>
+
+      <a href="catalogo.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Buscar</span>
+      </a>
+      <a href="acceso.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a href="cesta.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-contador-cesta>Cesta (0)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="ayuda contenedor">
+    <h1 class="ayuda__titulo">Centro de ayuda</h1>
+    <p class="ayuda__intro">Consulta el estado de tus pedidos, gestiona devoluciones o dona tu ropa usada. Estamos aquí para ayudarte.</p>
+
+    <div class="ayuda__rejilla">
+      <!-- ===== DEVOLUCIONES E INCIDENCIAS ===== -->
+      <div class="tarjeta tarjeta--padding">
+        <h2 class="tarjeta__titulo">Devoluciones e incidencias</h2>
+
+        <div class="pestanas">
+          <button type="button" class="pestanas__boton activa" data-pestana-incidencia="devolucion">Devolución</button>
+          <button type="button" class="pestanas__boton" data-pestana-incidencia="prenda">Problema con una prenda</button>
+          <button type="button" class="pestanas__boton" data-pestana-incidencia="pedido">Problema con un pedido</button>
+        </div>
+
+        <form data-form-incidencia novalidate>
+          <div class="campo">
+            <label for="ayuda-pedido">Pedido</label>
+            <select id="ayuda-pedido">
+              <option value="" disabled selected>Selecciona un pedido</option>
+              <option value="20451">Pedido #20451 — 18 nov</option>
+              <option value="20388">Pedido #20388 — 5 nov</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="ayuda-prenda" data-label-prenda>Prenda</label>
+            <select id="ayuda-prenda" data-select-prenda>
+              <option value="" disabled selected>Selecciona la prenda</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="ayuda-motivo" data-label-motivo>Motivo</label>
+            <select id="ayuda-motivo" data-select-motivo>
+              <option value="" disabled selected>Elige un motivo</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="ayuda-detalle">Cuéntanos qué ha pasado</label>
+            <textarea id="ayuda-detalle" placeholder="Describe el problema con el mayor detalle posible"></textarea>
+          </div>
+
+          <div class="zona-subida" data-zona-subida>
+            <svg viewBox="0 0 24 24"><path d="M12 20V5M12 5l-6 6M12 5l6 6"/><path d="M5 20h14"/></svg>
+            <span>Arrastra una foto o haz clic para subirla</span>
+          </div>
+          <input type="file" accept="image/jpeg,image/png,image/webp" data-input-foto hidden>
+          <p class="zona-subida__error" data-error-foto></p>
+
+          <button type="submit" class="boton boton--principal boton--ancho">Enviar solicitud</button>
+          <p class="aviso-confirmacion" data-aviso-incidencia>Solicitud enviada. Te responderemos por correo en menos de 48 h.</p>
+        </form>
+      </div>
+
+      <!-- ===== DONA TU ROPA ===== -->
+      <div class="tarjeta tarjeta--padding">
+        <h2 class="tarjeta__titulo">Dona tu ropa</h2>
+        <p class="ayuda__intro" style="margin-bottom:24px;">Entrega prendas en buen estado y recibe un descuento para tu próxima compra.</p>
+
+        <form data-form-donacion novalidate>
+          <div class="campo">
+            <label for="donacion-tipo">Tipo de prenda</label>
+            <select id="donacion-tipo">
+              <option value="" disabled selected>Camisetas, pantalones, abrigos…</option>
+              <option value="camisetas">Camisetas</option>
+              <option value="pantalones">Pantalones</option>
+              <option value="abrigos">Abrigos</option>
+              <option value="calzado">Calzado</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="campo-fila">
+            <div class="campo">
+              <label for="donacion-cantidad">Cantidad</label>
+              <input type="number" id="donacion-cantidad" placeholder="Nº de prendas" min="1">
+            </div>
+            <div class="campo">
+              <label for="donacion-estado">Estado de las prendas</label>
+              <select id="donacion-estado">
+                <option value="bueno" selected>Buen estado</option>
+                <option value="regular">Estado regular</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="donacion-punto">Punto de entrega</label>
+            <select id="donacion-punto">
+              <option value="sevilla" selected>Tienda MAL CRIADO · Sevilla centro</option>
+              <option value="madrid">Tienda MAL CRIADO · Madrid Gran Vía</option>
+              <option value="valencia">Tienda MAL CRIADO · Valencia centro</option>
+            </select>
+          </div>
+
+          <div class="caja-descuento">
+            <span class="caja-descuento__cifra">10 %</span>
+            <div>
+              <p class="caja-descuento__titulo">Descuento estimado</p>
+              <p class="caja-descuento__texto">En tu próxima compra por cada bolsa donada</p>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" required>
+            Acepto las condiciones de la donación
+          </label>
+
+          <button type="submit" class="boton boton--principal boton--ancho">Enviar donación</button>
+          <p class="aviso-confirmacion" data-aviso-donacion>¡Donación registrada! Se aplicará un 10% de descuento en tu próxima compra.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
+    <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/animaciones.js?v=2"></script>
+<script src="js/ayuda.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* ===== FICHA DE ARTÍCULO ===== */
+.ficha { padding-top: 24px; padding-bottom: 96px; }
+
+.ficha__cuerpo {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+@media (max-width: 900px) {
+  .ficha__cuerpo { grid-template-columns: 70px 1fr; }
+  .ficha__info { grid-column: 1 / -1; }
+}
+
+.ficha__miniaturas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+.ficha__miniatura {
+  width: 70px;
+  height: 70px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.ficha__miniatura.activa { border-color: var(--color-principal); }
+.ficha__miniatura img { width: 100%; height: 100%; object-fit: contain; }
+
+.ficha__galeria {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  border-radius: var(--radio-tarjeta);
+  aspect-ratio: 400 / 460;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ficha__galeria img {
+  width: 55%;
+  height: 55%;
+  object-fit: contain;
+}
+
+.ficha__info { padding-top: 4px; }
+
+.ficha__antetitulo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  margin: 0 0 8px;
+}
+
+.ficha__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.ficha__estrellas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.ficha__estrellas > span:last-child { color: var(--color-texto-suave); }
+
+.estrellas-llenas { color: #D9A441; }
+.estrellas-vacias { color: #D7D2C6; }
+
+.ficha__precio {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.ficha__descripcion {
+  color: var(--color-texto-suave);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.ficha__fila-compra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.selector-cantidad {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-tarjeta-borde);
+  border-radius: 6px;
+  height: 50px;
+}
+
+.selector-cantidad button {
+  width: 42px;
+  height: 100%;
+  font-size: 16px;
+}
+
+.selector-cantidad span {
+  width: 36px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.ficha__fila-compra .boton--principal,
+.ficha__fila-compra .boton--borde {
+  height: 50px;
+}
+
+/* ===== OPINIONES ===== */
+.seccion__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 26px;
+  margin: 0 0 24px;
+}
+
+.opiniones {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+@media (max-width: 900px) {
+  .opiniones { grid-template-columns: 1fr; }
+}
+
+.opiniones__resumen {
+  padding: 28px;
+  text-align: center;
+}
+
+.opiniones__nota {
+  font-family: var(--fuente-titulo);
+  font-size: 48px;
+  margin: 0;
+}
+
+.opiniones__lista { display: flex; flex-direction: column; gap: 16px; }
+
+.resena {
+  padding: 20px;
+  display: flex;
+  gap: 14px;
+}
+
+.resena__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-avatar-resena);
+  flex-shrink: 0;
+}
+
+.resena__nombre { font-weight: 700; margin: 0; }
+.resena__fecha { color: var(--color-texto-suave); font-size: 12px; margin: 2px 0 8px; }
+.resena__texto { margin: 0; font-size: 14px; line-height: 1.6; }
+.resena__estrellas { color: #D9A441; font-size: 13px; margin-left: 8px; }
+
+/* ===== ARTÍCULOS SIMILARES ===== */
+.similares__rejilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.similares__rejilla .producto-tarjeta .boton { margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .similares__rejilla { grid-template-columns: repeat(2, 1fr); }
+}

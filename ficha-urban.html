@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Criado — Ficha de artículo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/componentes.css?v=2">
+<link rel="stylesheet" href="css/ficha.css?v=2">
+</head>
+<body class="zona-urban" data-zona-pagina="urban" data-catalogo-url="catalogo-urban.html">
+
+<!-- ===== CABECERA ===== -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="index.html" class="cabecera__logo">
+      <span class="cabecera__logo-img">
+        <img src="assets/logo-premium.png" alt="Mal Criado" class="cabecera__logo-premium">
+        <img src="assets/logo-urban.png" alt="Mal Criado" class="cabecera__logo-urban">
+      </span>
+    </a>
+
+    <nav class="cabecera__nav">
+      <a href="catalogo-urban.html">Novedades</a>
+      <a href="catalogo-urban.html?categoria=vestidos">Mujer</a>
+      <a href="catalogo-urban.html?categoria=camisetas">Hombre</a>
+      <a href="catalogo-urban.html?categoria=accesorios">Accesorios</a>
+      <a href="outfit.html">Diseña tu outfit</a>
+      <a href="ayuda.html">Ayuda</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="selector-zona" role="group" aria-label="Selector de zona">
+        <button type="button" class="selector-zona__boton" data-zona="urban">URBAN</button>
+        <button type="button" class="selector-zona__boton" data-zona="premium">PREMIUM</button>
+      </div>
+
+      <a href="catalogo-urban.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Buscar</span>
+      </a>
+      <a href="acceso.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a href="cesta.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-contador-cesta>Cesta (0)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="ficha contenedor">
+    <nav class="migas" aria-label="migas de pan" data-migas></nav>
+
+    <div class="ficha__cuerpo">
+      <div class="ficha__miniaturas" data-galeria-miniaturas></div>
+
+      <div class="ficha__galeria" data-galeria-principal></div>
+
+      <div class="ficha__info">
+        <p class="ficha__antetitulo" data-antetitulo></p>
+        <h1 class="ficha__titulo" data-titulo></h1>
+        <p class="ficha__estrellas" data-estrellas></p>
+        <p class="ficha__precio" data-precio></p>
+        <p class="ficha__descripcion" data-descripcion></p>
+
+        <div class="filtro">
+          <h3 class="filtro__titulo">Talla</h3>
+          <div class="circulos-talla" data-tallas></div>
+          <p class="error-talla" data-error-talla hidden>Elige una talla</p>
+        </div>
+
+        <div class="filtro">
+          <h3 class="filtro__titulo">Color</h3>
+          <div class="circulos-color" data-colores></div>
+        </div>
+
+        <div class="ficha__fila-compra">
+          <div class="selector-cantidad">
+            <button type="button" data-cantidad-menos>−</button>
+            <span data-cantidad>1</span>
+            <button type="button" data-cantidad-mas>+</button>
+          </div>
+          <button type="button" class="boton boton--principal" data-anadir-cesta>Añadir a la cesta</button>
+          <a href="outfit.html" class="boton boton--borde" data-probar-outfit>Probar en mi outfit</a>
+        </div>
+        <p class="aviso-confirmacion" data-aviso-ficha>Añadido a la cesta.</p>
+
+        <div class="acordeon">
+          <button type="button" class="acordeon__cabecera">
+            Composición y cuidados
+            <svg class="acordeon__flecha" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg>
+          </button>
+          <div class="acordeon__contenido">
+            <p>100% algodón pesado. Lavar a máquina en frío, no usar lejía, secar a baja temperatura.</p>
+          </div>
+        </div>
+
+        <div class="acordeon">
+          <button type="button" class="acordeon__cabecera">
+            Envíos y devoluciones
+            <svg class="acordeon__flecha" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg>
+          </button>
+          <div class="acordeon__contenido">
+            <p>Envío estándar 3-5 días laborables (3,90 €) o exprés en 24 h (6,90 €). Devoluciones gratuitas en 30 días.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="seccion__titulo">Opiniones de otros compradores</h2>
+    <div class="opiniones">
+      <div class="tarjeta opiniones__resumen">
+        <p class="opiniones__nota" data-resenas-nota>4,5</p>
+        <p data-resenas-estrellas></p>
+        <p class="ficha__descripcion">Basado en 28 opiniones</p>
+        <button type="button" class="boton boton--borde boton--ancho">Escribir una opinión</button>
+      </div>
+      <div class="opiniones__lista" data-resenas-lista></div>
+    </div>
+
+    <h2 class="seccion__titulo">Artículos similares</h2>
+    <div class="similares__rejilla" data-similares></div>
+  </section>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
+    <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/animaciones.js?v=2"></script>
+<script src="js/selector-talla.js?v=2"></script>
+<script src="js/ficha.js?v=2"></script>
+</body>
+</html>

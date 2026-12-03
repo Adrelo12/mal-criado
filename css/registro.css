@@ -1,0 +1,64 @@
+/* ===== REGISTRO ===== */
+.registro { padding-top: 32px; padding-bottom: 96px; }
+
+.registro__rejilla {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .registro__rejilla { grid-template-columns: 1fr; }
+}
+
+.registro__intro {
+  color: var(--color-texto-suave);
+  font-size: 14px;
+  margin: -12px 0 24px;
+}
+
+.registro__ilustracion {
+  background: #CBD3E1;
+  border-radius: var(--radio-tarjeta);
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.registro__ilustracion img { width: 170px; height: 170px; object-fit: contain; }
+
+.registro__puntos-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.registro__puntos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.registro__puntos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.registro__puntos svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-acento);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.campo__error {
+  color: #B23B3B;
+  font-size: 12px;
+  margin: -14px 0 14px;
+}
+
+.campo__error:empty { display: none; }

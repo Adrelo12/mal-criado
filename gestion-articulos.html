@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Criado — Gestión · Artículos y proveedores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/componentes.css?v=2">
+<link rel="stylesheet" href="css/gestion.css?v=2">
+</head>
+<body class="zona-premium">
+<script>
+  (function () {
+    try {
+      var zonaGuardada = JSON.parse(localStorage.getItem('malcriado_zona'));
+      if (zonaGuardada) document.body.className = 'zona-' + zonaGuardada;
+    } catch (error) { /* localStorage no disponible: se mantiene premium por defecto */ }
+  })();
+</script>
+
+<!-- ===== CABECERA ===== -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="index.html" class="cabecera__logo">
+      <span class="cabecera__logo-img">
+        <img src="assets/logo-premium.png" alt="Mal Criado" class="cabecera__logo-premium">
+        <img src="assets/logo-urban.png" alt="Mal Criado" class="cabecera__logo-urban">
+      </span>
+    </a>
+
+    <nav class="cabecera__nav">
+      <a href="catalogo.html">Novedades</a>
+      <a href="catalogo.html?categoria=vestidos">Mujer</a>
+      <a href="catalogo.html?categoria=camisetas">Hombre</a>
+      <a href="catalogo.html?categoria=accesorios">Accesorios</a>
+      <a href="outfit.html">Diseña tu outfit</a>
+      <a href="ayuda.html">Ayuda</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="selector-zona" role="group" aria-label="Selector de zona">
+        <button type="button" class="selector-zona__boton" data-zona="urban">URBAN</button>
+        <button type="button" class="selector-zona__boton" data-zona="premium">PREMIUM</button>
+      </div>
+
+      <a href="catalogo.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Buscar</span>
+      </a>
+      <a href="acceso.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a href="cesta.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-contador-cesta>Cesta (0)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="gestion contenedor">
+    <h1 class="gestion__titulo">Gestión de la tienda</h1>
+
+    <div class="pestanas">
+      <a href="gestion-turnos.html" class="pestanas__boton">Turnos semanales</a>
+      <a href="gestion-articulos.html" class="pestanas__boton activa">Artículos y proveedores</a>
+    </div>
+
+    <div class="gestion__cuerpo">
+      <!-- ===== ARTÍCULOS ===== -->
+      <div>
+        <div class="articulos__barra">
+          <div class="articulos__buscador">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Buscar artículo o referencia" data-buscador-articulos>
+          </div>
+          <div class="pestanas" style="margin-bottom:0;">
+            <button type="button" class="pestanas__boton activa" data-filtro-stock="todos">Todos</button>
+            <button type="button" class="pestanas__boton" data-filtro-stock="bajo">Stock bajo</button>
+            <button type="button" class="pestanas__boton" data-filtro-stock="estanteria">En estantería</button>
+          </div>
+          <div class="articulos__acciones">
+            <button type="button" class="boton boton--principal" data-nuevo-articulo>+ Añadir artículo</button>
+          </div>
+        </div>
+        <p class="aviso-confirmacion" data-aviso-nuevo>Esta demo no crea artículos nuevos de verdad.</p>
+
+        <div class="tarjeta">
+          <table class="tabla-articulos">
+            <thead>
+              <tr><th>Artículo</th><th>Ref.</th><th>Localización</th><th>Precio</th><th>Stock</th><th></th></tr>
+            </thead>
+            <tbody data-articulos-cuerpo></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== PEDIDO A PROVEEDORES ===== -->
+      <div class="tarjeta tarjeta--padding">
+        <h2 class="tarjeta__titulo">Pedido a proveedores</h2>
+        <p class="gestion__subtexto" style="margin-top:-16px;margin-bottom:20px;">Completa el pedido y envíalo al proveedor.</p>
+
+        <form data-pedido-form novalidate>
+          <div class="campo">
+            <label for="pedido-proveedor">Proveedor</label>
+            <select id="pedido-proveedor">
+              <option>Textiles del Sur</option>
+              <option>Confecciones Norte</option>
+              <option>Calzados Atlántico</option>
+            </select>
+          </div>
+
+          <div data-pedido-filas></div>
+          <a href="#" class="pedido__anadir" data-pedido-anadir>+ Añadir otro artículo</a>
+
+          <div class="campo">
+            <label for="pedido-notas">Notas para el proveedor</label>
+            <textarea id="pedido-notas" placeholder="Plazo de entrega, tallas, etc."></textarea>
+          </div>
+
+          <hr class="resumen-pedido__separador">
+          <div class="pedido__total">
+            <span>Total estimado</span>
+            <span data-pedido-total>0,00 €</span>
+          </div>
+
+          <button type="submit" class="boton boton--principal boton--ancho">Enviar pedido</button>
+          <p class="aviso-confirmacion" data-aviso-pedido>Pedido enviado al proveedor.</p>
+
+          <button type="button" class="boton boton--borde boton--ancho" style="margin-top:12px;" data-pedido-borrador>Guardar borrador</button>
+          <p class="aviso-confirmacion" data-aviso-borrador>Borrador guardado.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
+    <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/animaciones.js?v=2"></script>
+<script src="js/gestion-articulos.js?v=2"></script>
+</body>
+</html>

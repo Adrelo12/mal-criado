@@ -1,0 +1,67 @@
+/* ===== ACCESO ===== */
+.acceso { padding-top: 56px; padding-bottom: 96px; }
+
+.acceso__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 40px;
+  margin: 0 0 12px;
+}
+
+.acceso__intro {
+  color: var(--color-texto-suave);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 0 40px;
+}
+
+.acceso__rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .acceso__rejilla { grid-template-columns: 1fr; }
+}
+
+.fila-recordar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fila-recordar .check { margin-bottom: 0; }
+
+.enlace-verde {
+  color: var(--color-acento);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.separador-o {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-texto-suave);
+  font-size: 13px;
+  margin: 20px 0;
+}
+
+.separador-o::before,
+.separador-o::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-tarjeta-borde);
+}
+
+.acceso__zona-nota {
+  color: var(--color-texto-suave);
+  font-size: 12px;
+  margin: 10px 0 20px;
+}

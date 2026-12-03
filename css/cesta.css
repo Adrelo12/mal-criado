@@ -1,0 +1,119 @@
+/* ===== CESTA ===== */
+.cesta { padding-top: 24px; padding-bottom: 96px; }
+
+.cesta__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 36px;
+  margin: 0 0 4px;
+}
+
+.cesta__conteo {
+  color: var(--color-texto-suave);
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.cesta__cuerpo {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .cesta__cuerpo { grid-template-columns: 1fr; }
+}
+
+.cesta__lista { display: flex; flex-direction: column; gap: 24px; }
+
+.cesta__item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.cesta__item__imagen {
+  width: 135px;
+  height: 135px;
+  border-radius: var(--radio-tarjeta);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cesta__item__imagen img { width: 55%; height: 55%; object-fit: contain; }
+
+.cesta__item__info { flex: 1; min-width: 0; }
+
+.cesta__item__nombre {
+  font-weight: 600;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.cesta__item__detalle,
+.cesta__item__unidad {
+  color: var(--color-texto-suave);
+  font-size: 13px;
+  margin: 0;
+}
+
+.cesta__item__precio {
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.cesta__item__papelera {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-texto-suave);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.cesta__item__borrar:hover .cesta__item__papelera { stroke: #B23B3B; }
+
+.cesta__vacia {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--color-texto-suave);
+}
+
+.cesta__vacia p { margin: 0 0 20px; font-size: 16px; }
+
+/* ===== RESUMEN DEL PEDIDO (cesta) ===== */
+.resumen-pedido { position: sticky; top: 24px; padding: 28px; }
+
+.resumen-pedido__codigo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.resumen-pedido__codigo input {
+  flex: 1;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-tarjeta-borde);
+  border-radius: 4px;
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+}
+
+.resumen-pedido__codigo-mensaje {
+  font-size: 12px;
+  margin: -12px 0 16px;
+}
+
+.resumen-pedido__seguir {
+  display: block;
+  text-align: center;
+  color: var(--color-acento);
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 16px;
+}

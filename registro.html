@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mal Criado — Crea tu cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/componentes.css?v=2">
+<link rel="stylesheet" href="css/registro.css?v=2">
+</head>
+<body class="zona-premium">
+<script>
+  (function () {
+    try {
+      var zonaGuardada = JSON.parse(localStorage.getItem('malcriado_zona'));
+      if (zonaGuardada) document.body.className = 'zona-' + zonaGuardada;
+    } catch (error) { /* localStorage no disponible: se mantiene premium por defecto */ }
+  })();
+</script>
+
+<!-- ===== CABECERA ===== -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="index.html" class="cabecera__logo">
+      <span class="cabecera__logo-img">
+        <img src="assets/logo-premium.png" alt="Mal Criado" class="cabecera__logo-premium">
+        <img src="assets/logo-urban.png" alt="Mal Criado" class="cabecera__logo-urban">
+      </span>
+    </a>
+
+    <nav class="cabecera__nav">
+      <a href="catalogo.html">Novedades</a>
+      <a href="catalogo.html?categoria=vestidos">Mujer</a>
+      <a href="catalogo.html?categoria=camisetas">Hombre</a>
+      <a href="catalogo.html?categoria=accesorios">Accesorios</a>
+      <a href="outfit.html">Diseña tu outfit</a>
+      <a href="ayuda.html">Ayuda</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="selector-zona" role="group" aria-label="Selector de zona">
+        <button type="button" class="selector-zona__boton" data-zona="urban">URBAN</button>
+        <button type="button" class="selector-zona__boton" data-zona="premium">PREMIUM</button>
+      </div>
+
+      <a href="catalogo.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Buscar</span>
+      </a>
+      <a href="acceso.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a href="cesta.html" class="cabecera__icono">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-contador-cesta>Cesta (0)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="registro contenedor">
+    <div class="registro__rejilla">
+      <!-- ===== FORMULARIO ===== -->
+      <div class="tarjeta tarjeta--padding">
+        <h1 class="tarjeta__titulo" style="margin-bottom:4px;">Crea tu cuenta</h1>
+        <p class="registro__intro">Con tu perfil podrás seguir tus pedidos y guardar tus outfits.</p>
+
+        <form data-form-registro novalidate>
+          <div class="campo">
+            <label for="reg-nombre">Nombre completo</label>
+            <input type="text" id="reg-nombre" placeholder="Ej. Lucía Martín" data-campo-nombre>
+          </div>
+          <p class="campo__error" data-error-nombre></p>
+
+          <div class="campo">
+            <label for="reg-correo">Correo electrónico</label>
+            <input type="email" id="reg-correo" placeholder="nombre@correo.com" data-campo-correo>
+          </div>
+          <p class="campo__error" data-error-correo></p>
+
+          <div class="campo-fila">
+            <div class="campo">
+              <label for="reg-contrasena">Contraseña</label>
+              <input type="password" id="reg-contrasena" placeholder="Mínimo 8 caracteres" data-campo-contrasena>
+            </div>
+            <div class="campo">
+              <label for="reg-repetir">Repite la contraseña</label>
+              <input type="password" id="reg-repetir" placeholder="Vuelve a escribirla" data-campo-repetir>
+            </div>
+          </div>
+          <p class="campo__error" data-error-contrasena></p>
+          <p class="campo__error" data-error-repetir></p>
+
+          <label class="check">
+            <input type="checkbox" data-campo-condiciones>
+            Acepto las condiciones y la política de privacidad
+          </label>
+          <p class="campo__error" data-error-condiciones></p>
+
+          <button type="submit" class="boton boton--principal boton--ancho">Registrarme</button>
+          <p class="aviso-confirmacion" data-aviso-registro>¡Cuenta creada! Te llevamos a tu perfil…</p>
+
+          <p class="registro__enlace">¿Ya tienes cuenta? <a href="acceso.html">Inicia sesión</a></p>
+        </form>
+      </div>
+
+      <!-- ===== ILUSTRACIÓN ===== -->
+      <div>
+        <div class="registro__ilustracion">
+          <img src="assets/ilustracion-cuenta.svg" alt="">
+        </div>
+        <h2 class="registro__puntos-titulo">Con tu cuenta puedes…</h2>
+        <ul class="registro__puntos">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg> Seguir tus pedidos en curso y ver tu historial</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg> Guardar prendas en tu armario digital y probar outfits</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg> Pedir devoluciones y donar ropa a cambio de descuentos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__copy">MAL CRIADO · Proyecto 2 · Diseño de Interfaces Web</p>
+    <p class="pie__autores">Autores: Gabriel Reyes · Adrián Sanchez · Adrián Reyes · Abel Miñon</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/animaciones.js?v=2"></script>
+<script src="js/registro.js?v=2"></script>
+</body>
+</html>
